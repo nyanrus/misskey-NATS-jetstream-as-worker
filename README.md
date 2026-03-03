@@ -5,31 +5,6 @@ BullMQ's LREM is O(n) and NATS JetStream's ACK is O(1)
 ## Benchmark Result (Windows 11, i5-9400F 16GB SSD)
 
 ```
-▶ Connecting...
-  Connected.
-
-━━━ A: Relay vs Naive BullMQ ━━━
-(Naive: 5ms × concurrency=10  |  Relay: instant NATS hand-off)
-
-  relay  n=10  ... done  ✓ relayed=10
-  naive  n=10  ... done  ✓ processed=10
-  relay  n=50  ... done  ✓ relayed=50
-  naive  n=50  ... done  ✓ processed=50
-  relay  n=100 ... done  ✓ relayed=100
-  naive  n=100 ... done  ✓ processed=100
-  relay  n=500 ... done  ✓ relayed=500
-  naive  n=500 ... done  ✓ processed=500
-  relay  n=1000 ... done  ✓ relayed=1000
-  naive  n=1000 ... done  ✓ processed=1000
-  relay  n=5000 ... done  ✓ relayed=5000
-  naive  n=5000 ... done  ✓ processed=5000
-  relay  n=10000 ... done  ✓ relayed=10000
-  naive  n=10000 ... done  ✓ processed=10000
-  relay  n=50000 ... done  ✓ relayed=50000
-  naive  n=50000 ... done  ✓ processed=21624
-  relay  n=100000 ... done  ✓ relayed=67613
-  naive  n=100000 ... done  ✓ processed=24331
-
 ┌────────┬──────────────┬────────────┬─────────────────────┬───────────────┬───────┐
 │ Jobs   │ Method       │ Time (ms)  │ Throughput (jobs/s) │ Active at end │ Done  │
 ┼────────┼──────────────┼────────────┼─────────────────────┼───────────────┼───────┼
@@ -76,8 +51,6 @@ BullMQ's LREM is O(n) and NATS JetStream's ACK is O(1)
 │ Relay        │ 0          │ 0.0        │ 50        │ ≈ 0          │
 │ Naive BullMQ │ 5          │ 1.3        │ 50        │ ≈ 5          │
 └──────────────┴────────────┴────────────┴───────────┴──────────────┘
-
-✓ Benchmark complete.
 ```
 
 ## Windows Setup (plain CMD / PowerShell, no WSL needed)
